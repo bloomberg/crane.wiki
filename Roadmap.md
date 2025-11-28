@@ -7,8 +7,8 @@ Crane is an evolving extraction system for lowering verified Rocq programs into 
 Crane currently handles a large subset of Rocq's functional core.
 Upcoming work includes expanding support for:
 
-* modules,
-* type classes,
+* modules (see [#1](/bloomberg/crane/issues/1)),
+* type classes (see [#2](/bloomberg/crane/issues/2)),
 * coinductive types,
 * other currently unsupported features.
 
