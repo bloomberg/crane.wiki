@@ -21,9 +21,10 @@ The goal is to enable extraction of a wider range of Rocq developments without r
 A key part of Crane's correctness strategy is **empirical validation**:
 
 * random generation of Rocq programs,
-* differential testing against other extractors (e.g. OCaml extraction),
+* differential testing against other extractors (e.g. OCaml extraction, [CertiCoq](https://github.com/CertiCoq/certicoq)),
 * property-based and fuzz testing of the generated C++,
-* static analysis of the generated C++ with [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), [MemorySanitizer](https://clang.llvm.org/docs/MemorySanitizer.html), [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), and [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html).
+* runtime detection of issues in the generated C++ with [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), [MemorySanitizer](https://clang.llvm.org/docs/MemorySanitizer.html), [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), and [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html),
+* static analysis of the generated C++ with [Infer](https://fbinfer.com/).
 
 Work is ongoing to expand this pipeline and automate the detection of discrepancies.
 
@@ -34,7 +35,7 @@ Work is ongoing to expand this pipeline and automate the detection of discrepanc
 Crane supports user-defined monadic effects, including **software transactional memory (STM)**.
 Future extensions include:
 
-* additional standard effect libraries (IO, state, nondeterminism, etc.),
+* additional standard effect libraries (`IO`, state, nondeterminism, etc.),
 * streamlined interfaces for defining custom effects,
 * richer concurrency abstractions,
 * improved performance of the STM backend and its extracted C++ realizations,
