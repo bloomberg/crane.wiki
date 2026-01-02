@@ -14,7 +14,7 @@ Crane has two main roles:
 
 ### The environment we target
 
-Crane is designed with Bloomberg's C++ ecosystem in mind:
+Crane is designed with Bloomberg's C++ landscape in mind:
 
 - C++ is the dominant implementation language.
 - Code must fit long-standing coding standards (e.g., [BDE style](https://bloomberg.github.io/bde/knowledge_base/coding_standards.html)).
