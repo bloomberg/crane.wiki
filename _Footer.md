@@ -1,1 +1,1 @@
- © 2025 Bloomberg L.P. 
+ © 2026 Bloomberg L.P. 
