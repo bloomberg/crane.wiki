@@ -263,3 +263,51 @@ Crane Benchmark benchmark On
   C++   From "./top/benchmark/benchmark.cpp" With "-O3".
 ```
 
+---
+
+## `Crane Extract Skip`
+
+Exclude a Rocq symbol from extraction. Use this for axioms or primitives that are provided externally in C++ (e.g., by a native library). Crane will not emit a definition for the skipped symbol; references to it are assumed to link against your external implementation.
+
+### Syntax
+
+```coq
+Crane Extract Skip <Rocq identifier>.
+```
+
+* **`<Rocq identifier>`**
+  The name of the Rocq type, constant, or axiom to omit from generated C++.
+
+### Example
+
+```coq
+Crane Extract Skip iSTM.
+Crane Extract Skip iatomically.
+```
+
+---
+
+## `Crane Extract Monad`
+
+Define how a Rocq monad should be mapped to a C++ monad type, and tell Crane which Rocq identifiers implement `bind` and `ret`. This enables correct translation of monadic notation and do-notation.
+
+### Syntax
+
+```coq
+Crane Extract Monad <Rocq monad type> [ bind := <bind name> , ret := <ret name> ] => "<C++ monad type>".
+```
+
+* **`<Rocq monad type>`**
+  The type constructor of the Rocq monad (e.g., `STM`).
+* **`bind := <bind name>`**
+  The Rocq identifier implementing monadic bind for this monad.
+* **`ret := <ret name>`**
+  The Rocq identifier implementing monadic return for this monad.
+* **`"<C++ monad type>"`**
+  The C++ monad type expression. Use `%t0` to refer to the result type parameter of the monad.
+
+### Example
+
+```coq
+Crane Extract Monad STM [ bind := bind , ret := Ret ] => "%t0".
+```
